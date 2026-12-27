@@ -1,0 +1,967 @@
+/* ============================================
+   PORTOFOLIO SEKAR ARUM
+   Revisi: responsif HP, footer tetap fixed di
+   bawah, form contact diberi gaya lengkap
+   ============================================ */
+
+/* ---------- Dasar ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: lightblue;
+    font-family: Arial, sans-serif;
+    color: #222;
+    line-height: 1.6;
+    margin: 0;
+    /* Ruang untuk header di atas dan footer fixed di bawah,
+       supaya isi halaman tidak tertutup keduanya */
+    padding-top: 76px;
+    padding-bottom: 96px;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #e023c4;
+    outline-offset: 2px;
+}
+
+/* Lebar isi halaman: tidak melebar tanpa batas di layar besar,
+   tidak menempel ke tepi di HP */
+.halaman,
+.content-container {
+    width: min(1100px, 95%);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+/* Semua judul halaman: garis pink di BAWAH tulisan judul,
+   bukan di samping kiri sebelum tulisan */
+h3 {
+    color: #333;
+    border-bottom: 3px solid #e023c4;
+    padding: 0 0 8px;
+    margin-top: 25px;
+}
+
+/* Subjudul Hard Skill / Soft Skill: tanpa garis,
+   garis pink hanya untuk judul utama halaman (h3) */
+h4 {
+    color: #001b2a;
+    margin: 28px 0 14px;
+}
+
+/* ---------- Header ---------- */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* Biru tua transparan: angka terakhir (0.60) adalah tingkat
+       kepekatannya. Makin kecil makin transparan, makin besar
+       makin pekat. backdrop-filter membuat isi halaman yang
+       lewat di belakang header terlihat buram seperti kaca. */
+    background-color: rgba(0, 27, 42, 0.60);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 27, 42, 0.25);
+}
+
+.header-container {
+    width: min(1100px, 95%);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.brand h1 {
+    color: #fff;
+    margin: 0;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.main-nav a {
+    display: block;
+    padding: 10px 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    white-space: nowrap;
+    font-size: 14px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: #555;
+    transform: translateY(-3px);
+}
+
+.main-nav a.active {
+    background-color: #555;
+    /* Sebelumnya "box-shadow: 0 5px" tidak lengkap, jadi diabaikan browser */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Footer ----------
+   Tetap fixed menempel di bawah layar sesuai keinginan Sekar.
+   Isi halaman diberi padding-bottom pada body supaya bagian
+   paling bawah halaman tidak tertutup footer. */
+.main-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    /* Biru tua transparan, sama seperti header */
+    background-color: rgba(0, 27, 42, 0.60);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: white;
+    z-index: 1000;
+    box-shadow: 0 -2px 8px rgba(0, 27, 42, 0.25);
+}
+
+.footer-container {
+    width: min(1100px, 95%);
+    margin: auto;
+    padding: 6px 0 2px;
+}
+
+.footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.footer-nav a {
+    display: block;
+    padding: 7px 11px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    white-space: nowrap;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-nav a:hover {
+    background-color: #555;
+    transform: translateY(-3px);
+}
+
+.footer-copyright {
+    border-top: 1px solid #49616e;
+    padding: 5px;
+    text-align: center;
+    color: #d5e5ef;
+    font-size: 12px;
+}
+
+/* ---------- Home ---------- */
+/* Judul "Identitas" di tengah dan selebar tabel profil,
+   supaya sejajar dengan tabelnya. Di HP lebarnya 100%,
+   mengikuti lebar tabel yang juga menyesuaikan. */
+#identitas {
+    width: min(700px, 100%);
+    margin: 28px auto 14px;
+    text-align: center;
+    /* Garis pink di bawahnya mengikuti gaya h3 di atas */
+}
+
+/* ---------- Tabel profil (Home) ---------- */
+.profil {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.profil th,
+.profil td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #e6eef2;
+    overflow-wrap: break-word;
+}
+
+.profil tr:last-child th,
+.profil tr:last-child td {
+    border-bottom: none;
+}
+
+.profil th {
+    width: 32%;
+    background: #333;
+    color: #fff;
+    font-weight: bold;
+}
+
+.profil tr:nth-child(even) td {
+    background: #f5fafc;
+}
+
+.profil td ul,
+.profil td ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.profil img {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid #0000bd;
+    display: block;
+}
+
+/* Link "Chat Me" di dalam tabel: class="profil" pada <a>
+   sebelumnya ikut mengambil gaya tabel, jadi dibuat khusus */
+td a.profil {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    background: #001b2a;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 6px;
+    box-shadow: none;
+    transition: background-color 0.3s ease;
+}
+
+td a.profil:hover {
+    background: #555;
+}
+
+/* ---------- Hero Home ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 10px auto 26px;
+    padding: 44px 40px;
+    border-radius: 22px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #001b2a 0%, #145374 58%, #7a1c6e 130%);
+    box-shadow: 0 14px 34px rgba(0, 27, 42, 0.28);
+    animation: hero-masuk 0.7s ease both;
+}
+
+/* Lingkaran hiasan transparan di sudut hero */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(70, 172, 255, 0.22);
+}
+
+.hero::before {
+    width: 280px;
+    height: 280px;
+    top: -130px;
+    right: -70px;
+}
+
+.hero::after {
+    width: 180px;
+    height: 180px;
+    bottom: -100px;
+    right: 150px;
+    background: rgba(224, 35, 196, 0.20);
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes hero-masuk {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+}
+
+.hero h2 {
+    margin: 16px 0 6px;
+    font-size: 42px;
+    line-height: 1.15;
+    text-align: left;
+    color: #ffffff;
+}
+
+.hero-peran {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #8fd3ff;
+}
+
+.hero-deskripsi {
+    max-width: 640px;
+    margin: 0 0 24px;
+    line-height: 1.7;
+    color: #e8f4fb;
+}
+
+.hero-tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.hero-tombol a {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-tombol a:hover {
+    transform: translateY(-3px);
+}
+
+.tombol-utama {
+    color: #ffffff;
+    background: linear-gradient(90deg, #a3138c, #e023c4);
+    box-shadow: 0 6px 16px rgba(224, 35, 196, 0.35);
+}
+
+.tombol-kedua {
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.hero-chip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-chip li {
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 13px;
+}
+
+/* ---------- Kartu sorotan Home ---------- */
+.sorotan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto 8px;
+}
+
+.sorotan-kartu {
+    position: relative;
+    overflow: hidden;
+    padding: 22px 20px 18px;
+    border: 1px solid #46acff;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #001b2a;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 27, 42, 0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sorotan-kartu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #e023c4, #46acff, #001b2a);
+}
+
+.sorotan-kartu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 27, 42, 0.18);
+}
+
+.sorotan-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #001b2a, #145374);
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.sorotan-kartu h4 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: #001b2a;
+}
+
+.sorotan-kartu p {
+    margin: 0;
+    line-height: 1.6;
+    color: #40545f;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding: 32px 22px;
+        border-radius: 18px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero-peran {
+        font-size: 17px;
+    }
+
+    .sorotan {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Skill ---------- */
+#skill {
+    scroll-margin-top: 90px;
+    padding-top: 20px;
+}
+
+.skill-item {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #46acff;
+    border-radius: 12px;
+    padding: 18px 20px 16px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0, 27, 42, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Garis hiasan gradasi di tepi atas setiap kartu skill */
+.skill-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #e023c4, #46acff, #001b2a);
+}
+
+.skill-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 27, 42, 0.16);
+}
+
+.skill-item h5 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #001b2a;
+}
+
+.skill-item h5::before {
+    content: "◆ ";
+    color: #e023c4;
+    font-size: 13px;
+}
+
+/* Tombol Read More / Read Less seperti semula:
+   tulisan "Read More" dari HTML ditampilkan langsung
+   (tidak disembunyikan, tidak diganti lewat CSS),
+   dan saat detail dibuka ditambah kata "Less" di belakangnya.
+   Cara ini yang terbukti tampil di browser Sekar. */
+.skill-item summary {
+    display: inline-block;
+    color: #ffffff;
+    background: linear-gradient(90deg, #001b2a, #145374);
+    padding: 8px 18px;
+    border: 2px solid #46acff;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    list-style: none;
+    box-shadow: 0 3px 8px rgba(0, 27, 42, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.skill-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.skill-item summary::before {
+    content: "✦ ";
+}
+
+.skill-item details[open] summary {
+    background: linear-gradient(90deg, #a3138c, #e023c4);
+    border-color: #e023c4;
+}
+
+.skill-item details[open] summary::after {
+    content: " Less";
+}
+
+.skill-item summary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 27, 42, 0.35);
+}
+
+/* Kotak penjelasan yang terbuka diberi latar lembut */
+.skill-item details[open] ul {
+    background-color: #eef7fb;
+    border-left: 4px solid #46acff;
+    border-radius: 8px;
+    padding: 12px 18px 12px 34px;
+}
+
+.skill-item li::marker {
+    color: #e023c4;
+}
+
+.skill-item ul {
+    margin-top: 12px;
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.skill-item li {
+    margin-bottom: 6px;
+}
+
+/* ---------- Gallery ---------- */
+#gallery {
+    padding-top: 20px;
+}
+
+.gallery-container {
+    column-count: 3;
+    column-gap: 25px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 25px;
+    break-inside: avoid;
+    background-color: white;
+    border: 2px solid #001b2a;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0, 27, 42, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 27, 42, 0.3);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+.gallery-item > p {
+    font-weight: bold;
+    color: #4a4a4a;
+    margin: 12px 0 5px;
+    text-align: center;
+}
+
+.gallery-description {
+    background-color: #e8f1f5;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 12px;
+    border-left: 4px solid #001b2a;
+}
+
+.gallery-description p {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ---------- Certificate ---------- */
+#certificate {
+    padding-top: 20px;
+}
+
+.certificate-container {
+    display: grid;
+    /* min(280px, 100%) mencegah kartu melebar keluar layar HP kecil */
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.certificate-item {
+    background-color: white;
+    border: 2px solid #001b2a;
+    border-top: 8px solid #001b2a;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 27, 42, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.certificate-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 27, 42, 0.3);
+}
+
+.certificate-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 297 / 210;
+    object-fit: contain;
+    background-color: #f5f9fb;
+    border-radius: 8px;
+    border: 1px solid #c9d8e0;
+    display: block;
+}
+
+.certificate-item p {
+    margin: 14px 0 0;
+    padding: 8px 10px;
+    background-color: #e8f1f5;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #4a4a4a;
+}
+
+/* ---------- Contact ----------
+   Class-class ini dipakai di contact.html tetapi
+   sebelumnya tidak ada gayanya sama sekali. */
+.contact-section {
+    background-color: #ffffff;
+    border: 1px solid #46acff;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    max-width: 700px;
+    margin: 30px auto 0;
+    padding: 25px 30px 30px;
+}
+
+.section-title {
+    margin-top: 0;
+}
+
+.contact-form {
+    margin-top: 20px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.form-row > label,
+.form-row > .label {
+    width: 160px;
+    flex-shrink: 0;
+    position: relative;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-row > label::after,
+.form-row > .label::after {
+    content: ":";
+    position: absolute;
+    right: 9px;
+}
+
+.form-row > input[type="text"],
+.form-row > input[type="email"],
+.form-row select,
+.form-row textarea {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 9px 10px;
+    border: 1px solid #9db8c4;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.form-row > input[type="text"],
+.form-row > input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    max-width: 360px;
+}
+
+.form-row select {
+    width: 200px;
+    max-width: 100%;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+}
+
+.options label {
+    cursor: pointer;
+}
+
+.message-row {
+    align-items: flex-start;
+}
+
+.message-row > label {
+    padding-top: 9px;
+}
+
+.message-row textarea {
+    flex: 1;
+    min-width: 0;
+    max-width: 460px;
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    /* Sejajar dengan kolom isian, bukan label */
+    padding-left: 170px;
+}
+
+.btn-submit,
+.btn-reset {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-submit {
+    background-color: #001b2a;
+    color: #fff;
+    border: 2px solid #001b2a;
+}
+
+.btn-submit:hover {
+    background-color: #555;
+    border-color: #555;
+    transform: translateY(-2px);
+}
+
+.btn-reset {
+    background-color: #fff;
+    color: #001b2a;
+    border: 2px solid #001b2a;
+}
+
+.btn-reset:hover {
+    background-color: #e8f1f5;
+    transform: translateY(-2px);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .gallery-container {
+        column-count: 2;
+    }
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 700px) {
+    /* Header jadi dua baris: nama kelas di atas, menu di bawah.
+       Tanpa ini menu 5 item + brand melebar keluar layar. */
+    body {
+        padding-top: 118px;
+        /* Footer fixed di HP bisa jadi dua baris, jadi ruang
+           kosong di bawah halaman dibuat lebih tinggi */
+        padding-bottom: 132px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 0;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .main-nav a {
+        padding: 7px 9px;
+        font-size: 12.5px;
+    }
+
+    .footer-nav a {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .skill-item {
+        padding: 16px 15px 14px;
+    }
+
+    .profil th,
+    .profil td {
+        padding: 10px;
+    }
+
+    .profil th {
+        width: 34%;
+    }
+
+    .profil img {
+        width: 70px;
+        height: 94px;
+    }
+
+    /* Label form di atas isian, bukan di samping.
+       Lebar tetap 160px + 340px sebelumnya pasti overflow di HP. */
+    .contact-section {
+        padding: 20px 18px 25px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .form-row > label,
+    .form-row > .label {
+        width: auto;
+    }
+
+    .form-row > label::after,
+    .form-row > .label::after {
+        content: "";
+    }
+
+    .form-row > input[type="text"],
+    .form-row > input[type="email"],
+    .form-row select,
+    .message-row textarea {
+        width: 100%;
+        max-width: none;
+    }
+
+    .message-row > label {
+        padding-top: 0;
+    }
+
+    .form-buttons {
+        padding-left: 0;
+    }
+
+    .btn-submit,
+    .btn-reset {
+        flex: 1;
+    }
+}
+
+@media (max-width: 550px) {
+    .gallery-container {
+        column-count: 1;
+    }
+}
+
+/* Hormati pengaturan pengguna yang tidak suka animasi */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    .main-nav a:hover,
+    .footer-nav a:hover,
+    .gallery-item:hover,
+    .certificate-item:hover,
+    .skill-item:hover,
+    .skill-item summary:hover,
+    .btn-submit:hover,
+    .btn-reset:hover {
+        transform: none;
+    }
+}
